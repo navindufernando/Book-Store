@@ -1,7 +1,8 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom'
-import { clearCart, removeFromCart } from '../../redux/features/cart/cartSlice';
+import { clearCart,removeFromCart } from '../../redux/features/cart/cartSlice';
+import { getImgUrl } from '../../utils/getImgUrl'
 
 const CartPage = () => {
 
