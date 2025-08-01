@@ -5,6 +5,7 @@ import { IoSearchOutline } from "react-icons/io5";
 
 import avatarImg from "../assets/avatar.png"
 import { useState } from "react";
+import { useSelector } from 'react-redux';
 
 const navigation = [
     {name: "Dashboard", href:"/user-dashboard"},
@@ -16,6 +17,7 @@ const navigation = [
 const Navbar = () => {
 
     const  [isDropdownOpen, setIsDropdownOpen] = useState(false)
+    const cartItems = useSelector(state => state.cart.cartItems);
      
     const currentUser = true;
   return (
@@ -75,7 +77,9 @@ const Navbar = () => {
                 </button>
                 <Link to="/cart" className= "bg-[#FFCE1A] p-1 sm:px-6 px-2 flex items-center rounded-sm">
                 <HiOutlineShoppingCart className='' />
-                <span className="text-sm font-semibold sm:ml-1">0</span>
+                {
+                    cartItems.length > 0 ?  <span className="text-sm font-semibold sm:ml-1">{cartItems.length}</span> :  <span className="text-sm font-semibold sm:ml-1">0</span>
+                }
                 </Link> 
             </div>
         </nav>
