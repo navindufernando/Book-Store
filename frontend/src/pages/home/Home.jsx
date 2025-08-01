@@ -12,7 +12,6 @@ const Home = () => {
         <TopSellers/>
         <Recommened/>
         <News/>
-        <Footer/>
     </>
   )
 }
