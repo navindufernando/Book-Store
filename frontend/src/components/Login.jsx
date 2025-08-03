@@ -1,79 +1,98 @@
-import React, { useState } from 'react'
-import { FaGoogle } from 'react-icons/fa'
-import { Link } from 'react-router-dom'
-import { useForm } from "react-hook-form"
+import React, { useState } from 'react';
+import { FaGoogle } from 'react-icons/fa';
+import { Link, useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
+  const [message, setMessage] = useState('');
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const { signInWithGoogle, loginUser } = useAuth();
+  const navigate = useNavigate();
 
-    const [message, setMessage] = useState("")
-    const {
-        register,
-        handleSubmit,
-        watch,
-        formState: { errors },
-      } = useForm()
+  const onSubmit = async (data) => {
+    try {
+      await loginUser(data.email, data.password);
+      alert('Login successful!');
+      navigate('/');
+    } catch (error) {
+      setMessage('Invalid email or password');
+      console.error(error);
+    }
+  };
 
-      const onSubmit = (data) => console.log(data);
+  const handleGoogleSignIn = async () => {
+    try {
+      await signInWithGoogle();
+      alert('Login successful!');
+      navigate('/');
+    } catch (error) {
+      setMessage('Google sign-in failed!');
+      console.error(error);
+    }
+  };
 
-       const handleGoogleSignIn = async () => {
-        try {
-            await signInWithGoogle();
-            alert("Login successful!");
-            navigate("/")
-        } catch (error) {
-            alert("Google sign in failed!") 
-            console.error(error)
-        }
-      }
-      
   return (
-    <div className='h-[calc(100vh-120px)] flex justify-center items-center '>
-        <div className='w-full max-w-sm mx-auto bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4'>
-            <h2 className='text-xl font-semibold mb-4'>Please Login</h2>
-
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <div>
-                    <label className='block text-gray-700 text-sm font-bold mb-2' htmlFor="email">Email</label>
-                    <input
-                    {...register("email", { required: true })} 
-                    type="email" name="email" id="email" placeholder='Email Address'
-                    className='shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow'
-                    />
-                </div>
-
-                <div className='mb-4'>
-                    <label className='block text-gray-700 text-sm font-bold mb-2' htmlFor="password">Password</label>
-                    <input 
-                    {...register("password", { required: true })} 
-                    type="password" name="password" id="password" placeholder='Password'
-                    className='shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow'
-                    />
-                </div>
-                {
-                    message && <p className='text-red-500 text-xs italic mb-3'>{message}</p>
-                }
-
-                <div>
-                    <button className='bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded focus:outline-none'>Login </button>
-                </div>
-            </form>
-            <p className='align-baseline font-medium mt-4 text-sm'>Haven't an account? Please <Link to="/register" className='text-blue-500 hover:text-blue-700'>Register</Link></p>
-
-            {/* google sign in */}
-            <div className='mt-4'>
-                <button 
-                onClick={handleGoogleSignIn}
-                className="w-full flex flex-wrap gap-1 items-center justify-center 
-                 bg-blue-900 hover:bg-blue-600  text-white hover:text-[#f1f1f1] [font-family:'Montserrat',sans-serif] py-2 px-4 rounded focus:outline-none font-bold">
-                    <FaGoogle className='mr-2' />
-                    Sign in with Google
-                </button>
-            </div>
-
-             <p className='mt-5 text-center text-gray-500 text-xs'>©2025 Book Store. All rights reserved.</p>
+    <div className="min-h-[calc(100vh-120px)] flex justify-center items-center bg-gradient-to-br from-blue-100 to-amber-100">
+      <div className="w-full max-w-md mx-auto bg-white shadow-2xl rounded-xl p-8 transform transition-all duration-300 hover:scale-105">
+        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center font-montserrat">Please Login</h2>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <div>
+            <label className="block text-gray-600 text-sm font-semibold mb-2 font-nunito" htmlFor="email">
+              Email
+            </label>
+            <input
+              {...register('email', { required: true })}
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Email Address"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200 bg-gray-50"
+            />
+          </div>
+          <div>
+            <label className="block text-gray-600 text-sm font-semibold mb-2 font-nunito" htmlFor="password">
+              Password
+            </label>
+            <input
+              {...register('password', { required: true })}
+              type="password"
+              name="password"
+              id="password"
+              placeholder="Password"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200 bg-gray-50"
+            />
+          </div>
+          {message && <p className="text-red-500 text-sm italic text-center font-nunito">{message}</p>}
+          <div>
+            <button className="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-blue-900 transition-all duration-200 transform hover:scale-105 font-nunito">
+              Login
+            </button>
+          </div>
+        </form>
+        <p className="text-center font-medium mt-6 text-sm font-nunito">
+          Haven't an account?{' '}
+          <Link to="/register" className="text-blue-600 hover:text-blue-800 transition-colors duration-200">
+            Register
+          </Link>
+        </p>
+        <div className="mt-6">
+          <button
+            onClick={handleGoogleSignIn}
+            className="w-full flex items-center justify-center gap-2 bg-blue-800 text-white font-semibold py-3 rounded-lg hover:bg-blue-900 transition-all duration-200 transform hover:scale-105 font-nunito"
+          >
+            <FaGoogle />
+            Sign in with Google
+          </button>
         </div>
+        <p className="mt-6 text-center text-gray-400 text-xs font-nunito">©2025 Book Store. All rights reserved.</p>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

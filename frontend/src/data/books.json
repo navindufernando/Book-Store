@@ -1,0 +1,39 @@
+[
+  {
+    "_id": "1",
+    "title": "The Great Gatsby",
+    "description": "A story of the fabulously wealthy Jay Gatsby and his love for the beautiful Daisy Buchanan.",
+    "category": "fiction",
+    "coverImage": "book1.jpg",
+    "newPrice": 10.99,
+    "oldPrice": 15.99
+  },
+  {
+    "_id": "2",
+    "title": "Atomic Habits",
+    "description": "A guide to building good habits and breaking bad ones by James Clear.",
+    "category": "business",
+    "coverImage": "book2.jpg",
+    "newPrice": 14.99,
+    "oldPrice": 20.99
+  },
+  {
+    "_id": "3",
+    "title": "Dracula",
+    "description": "Bram Stoker's classic tale of horror and the vampire legend.",
+    "category": "horror",
+    "coverImage": "book3.jpg",
+    "newPrice": 9.99,
+    "oldPrice": 12.99
+  },
+  {
+    "_id": "4",
+    "title": "The Hobbit",
+    "description": "J.R.R. Tolkien's adventure of Bilbo Baggins in a fantasy world.",
+    "category": "adventure",
+    "coverImage": "book4.jpg",
+    "newPrice": 12.99,
+    "oldPrice": 18.99
+  }
+
+]

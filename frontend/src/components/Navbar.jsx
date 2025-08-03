@@ -1,10 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HiMiniBars3BottomLeft, HiOutlineUser, HiOutlineHeart, HiOutlineShoppingCart} from "react-icons/hi2";
 import { IoSearchOutline } from "react-icons/io5";
-
 import avatarImg from "../assets/avatar.png"
-import { useState } from "react";
 import { useSelector } from 'react-redux';
 
 const navigation = [
@@ -15,75 +13,66 @@ const navigation = [
 ]
 
 const Navbar = () => {
-
-    const  [isDropdownOpen, setIsDropdownOpen] = useState(false)
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false)
     const cartItems = useSelector(state => state.cart.cartItems);
-     
     const currentUser = true;
+
   return (
-    <header className="max-w-screen-2xl mx-auto px-4 py-6">
+    <header className="max-w-screen-2xl mx-auto px-4 py-6 bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
         <nav className="flex justify-between items-center">
-            {/*left side*/}
-            <div className="flex items-center md:gap-16 gap-4">
-                <Link to ="/">
-                <HiMiniBars3BottomLeft className="size-6" />
+            <div className="flex items-center md:gap-12 gap-4">
+                <Link to="/">
+                <HiMiniBars3BottomLeft className="size-6 hover:text-amber-400 transition-colors duration-200" />
                 </Link>
 
-                {/* search input */}
-                <div className="relative sm:w-72 w-40 space-x-2">
-
-                    <IoSearchOutline className="absolute inline-block left-3 inset-y-2" />
-
-                    <input type="text" placeholder="Search here"
-                            className="bg-[#EAEAEA] w-full py-1 md:px-8 px-6 rounded-md focus:outline-none"
-                     />
+                <div className="relative sm:w-80 w-48">
+                    <IoSearchOutline className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-200" />
+                    <input 
+                        type="text" 
+                        placeholder="Search books..." 
+                        className="w-full py-2 pl-10 pr-4 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all duration-200" 
+                    />
                 </div>
             </div>
 
-
-            {/*right side*/}
-            <div className="relative flex items-center md:space-x-3 space-x-2">
+            <div className="relative flex items-center md:gap-4 gap-2">
                 <div>
                     {
                         currentUser ? <>
                         <button onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-                            <img src={avatarImg} alt="" className={`size-7 rounded-full ${currentUser ? 'ring-2 ring-blue-500' : ''}`}/>
+                            <img src={avatarImg} alt="User Avatar" className={`size-8 rounded-full ${currentUser ? 'ring-2 ring-amber-400' : ''} transition-transform duration-200 hover:scale-105`}/>
                         </button>
 
-                        {/* show dropdowns */}
                         {
-                             isDropdownOpen && (
-                                    <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md z-40">
-                                        <ul className="py-2">
-                                            {
-                                                navigation.map((item) => (
-                                                    <li key={item.name} onClick={() => setIsDropdownOpen(false)}>
-                                                        <Link to={item.href} className="block px-4 py-2 text-sm hover:bg-gray-100">
-                                                            {item.name}
-                                                        </Link>
-                                                    </li>
-                                                ))
-                                            }
-                                        </ul>
-                                    </div>
-                                )
+                            isDropdownOpen && (
+                                <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg z-40">
+                                    <ul className="py-2">
+                                        {
+                                            navigation.map((item) => (
+                                                <li key={item.name} onClick={() => setIsDropdownOpen(false)}>
+                                                    <Link to={item.href} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">
+                                                        {item.name}
+                                                    </Link>
+                                                </li>
+                                            ))
+                                        }
+                                    </ul>
+                                </div>
+                            )
                         }
-                        </> : <Link to= "/login"><HiOutlineUser className="size-6"/></Link>
+                        </> : <Link to="/login"><HiOutlineUser className="size-6 hover:text-amber-400 transition-colors duration-200"/></Link>
                     }
                 </div>
                 
-                <button className="hidden sm:block">
+                <button className="hidden sm:block hover:text-amber-400 transition-colors duration-200">
                     <HiOutlineHeart className="size-6" />
                 </button>
-                <Link to="/cart" className= "bg-[#FFCE1A] p-1 sm:px-6 px-2 flex items-center rounded-sm">
-                <HiOutlineShoppingCart className='' />
-                {
-                    cartItems.length > 0 ?  <span className="text-sm font-semibold sm:ml-1">{cartItems.length}</span> :  <span className="text-sm font-semibold sm:ml-1">0</span>
-                }
+                <Link to="/cart" className="bg-amber-400 p-2 sm:px-6 flex items-center rounded-lg hover:bg-amber-500 transition-colors duration-200">
+                    <HiOutlineShoppingCart className="text-gray-900" />
+                    <span className="text-sm font-semibold sm:ml-2 text-gray-900">{cartItems.length}</span>
                 </Link> 
             </div>
         </nav>
-        
     </header>
   )
 }
