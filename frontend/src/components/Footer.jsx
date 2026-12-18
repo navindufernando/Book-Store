@@ -1,18 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import footerLogo from "../assets/footer-logo.png"
 import { FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa"
+import { Link } from 'react-router-dom'
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (event) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+  };
   return (
     <footer className="bg-gradient-to-b from-gray-800 to-gray-900 text-gray-100 py-12 px-6 transition-colors duration-300">
       <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
         <div className="md:w-1/2 w-full flex flex-col items-center md:items-start">
           <img src={footerLogo} alt="Logo" className="mb-6 w-40 transition-transform duration-300 hover:scale-105" />
           <ul className="flex flex-col md:flex-row gap-6 text-sm font-medium">
-            <li><a href="#home" className="hover:text-amber-400 transition-colors duration-200">Home</a></li>
-            <li><a href="#services" className="hover:text-amber-400 transition-colors duration-200">Services</a></li>
-            <li><a href="#about" className="hover:text-amber-400 transition-colors duration-200">About Us</a></li>
-            <li><a href="#contact" className="hover:text-amber-400 transition-colors duration-200">Contact</a></li>
+            <li><Link to="/" className="hover:text-amber-400 transition-colors duration-200">Home</Link></li>
+            <li><Link to="/search" className="hover:text-amber-400 transition-colors duration-200">Browse Books</Link></li>
+            <li><Link to="/about" className="hover:text-amber-400 transition-colors duration-200">About Us</Link></li>
+            <li><Link to="/wishlist" className="hover:text-amber-400 transition-colors duration-200">Wishlist</Link></li>
           </ul>
         </div>
 
@@ -20,16 +29,19 @@ const Footer = () => {
           <p className="mb-4 text-center md:text-right text-gray-300 font-light">
             Subscribe to our newsletter for the latest updates, news, and exclusive offers!
           </p>
-          <div className="flex w-full max-w-md">
+          <form onSubmit={handleSubscribe} className="flex w-full max-w-md">
             <input
               type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
               placeholder="Enter your email"
               className="w-full px-4 py-2 rounded-l-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all duration-200"
             />
-            <button className="bg-amber-400 text-gray-900 px-6 py-2 rounded-r-lg font-semibold hover:bg-amber-500 transition-colors duration-200">
-              Subscribe
+            <button type="submit" className="bg-amber-400 text-gray-900 px-6 py-2 rounded-r-lg font-semibold hover:bg-amber-500 transition-colors duration-200">
+              {subscribed ? 'Joined' : 'Subscribe'}
             </button>
-          </div>
+          </form>
         </div>
       </div>
 

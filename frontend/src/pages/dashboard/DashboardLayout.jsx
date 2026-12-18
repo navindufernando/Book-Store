@@ -36,7 +36,7 @@ const DashboardLayout = () => {
                             <FaBook className="text-lg" />
                             Manage Books
                         </Link>
-                        <Link to="/dashboard/add-book" className="flex items-center gap-2 p-2 text-gray-700 hover:bg-blue-600 hover:text-white rounded-lg transition-all duration-200">
+                        <Link to="/dashboard/add-new-book" className="flex items-center gap-2 p-2 text-gray-700 hover:bg-blue-600 hover:text-white rounded-lg transition-all duration-200">
                             <FaBook className="text-lg" />
                             Add Book
                         </Link>

@@ -9,7 +9,6 @@ const Login = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
   } = useForm();
   const { signInWithGoogle, loginUser } = useAuth();
   const navigate = useNavigate();

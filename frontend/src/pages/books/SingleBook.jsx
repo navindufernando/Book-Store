@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../../redux/features/cart/cartSlice';
+import getImgUrl from '../../utils/getImgUrl';
 
 const SingleBook = () => {
   const { id } = useParams();

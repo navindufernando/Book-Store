@@ -1,13 +1,16 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom'
-import { clearCart, removeFromCart } from '../../redux/features/cart/cartSlice';
+import { clearCart, decreaseQuantity, increaseQuantity, removeFromCart } from '../../redux/features/cart/cartSlice';
+import getImgUrl from '../../utils/getImgUrl';
 
 const CartPage = () => {
     const cartItems = useSelector(state => state.cart.cartItems);
     const dispatch = useDispatch()
 
-    const totalPrice = cartItems.reduce((acc, item) => acc + item.newPrice, 0).toFixed(2);
+    const totalPrice = cartItems
+      .reduce((acc, item) => acc + item.newPrice * (item.quantity || 1), 0)
+      .toFixed(2);
 
     const handleRemoveFromCart = (product) => {
         dispatch(removeFromCart(product))
@@ -51,10 +54,28 @@ const CartPage = () => {
                         </h3>
                         <p>${product?.newPrice}</p>
                       </div>
-                      <p className="mt-1 text-sm text-gray-500"><strong>Category:</strong> Fiction</p>
+                      <p className="mt-1 text-sm text-gray-500"><strong>Category:</strong> {product.category || 'General'}</p>
                     </div>
                     <div className="flex flex-1 items-end justify-between text-sm">
-                      <p className="text-gray-500"><strong>Qty:</strong> 1</p>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => dispatch(decreaseQuantity(product._id))}
+                          className="h-8 w-8 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100"
+                          aria-label={`Decrease ${product.title} quantity`}
+                        >
+                          -
+                        </button>
+                        <span className="min-w-6 text-center font-semibold">{product.quantity || 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => dispatch(increaseQuantity(product._id))}
+                          className="h-8 w-8 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100"
+                          aria-label={`Increase ${product.title} quantity`}
+                        >
+                          +
+                        </button>
+                      </div>
                       <button
                         onClick={() => handleRemoveFromCart(product)}
                         className="font-medium text-blue-600 hover:text-blue-800 transition-colors duration-200"

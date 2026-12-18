@@ -9,8 +9,6 @@ const AdminLogin = () => {
     const {
         register,
         handleSubmit,
-        watch,
-        formState: { errors },
       } = useForm()
 
       const navigate = useNavigate()

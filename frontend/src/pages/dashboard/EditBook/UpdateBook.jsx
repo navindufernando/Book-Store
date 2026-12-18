@@ -3,7 +3,7 @@ import InputField from '../addBook/InputField'
 import SelectField from '../addBook/SelectField'
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { useFetchBookByIdQuery, useUpdateBookMutation } from '../../../redux/features/books/booksApi';
+import { useFetchBookByIdQuery } from '../../../redux/features/books/booksApi';
 import Loading from '../../../components/Loading';
 import Swal from 'sweetalert2';
 import axios from 'axios';
@@ -12,8 +12,7 @@ import getBaseUrl from '../../../utils/baseURL';
 const UpdateBook = () => {
   const { id } = useParams();
   const { data: bookData, isLoading, isError, refetch } = useFetchBookByIdQuery(id);
-  const [updateBook] = useUpdateBookMutation();
-  const { register, handleSubmit, setValue, reset } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
   useEffect(() => {
     if (bookData) {
       setValue('title', bookData.title);
@@ -53,8 +52,7 @@ const UpdateBook = () => {
         confirmButtonText: "Yes, It's Okay!"
       });
       await refetch()
-    } catch (error) {
-      console.log("Failed to update book.");
+    } catch {
       alert("Failed to update book.");
     }
   }

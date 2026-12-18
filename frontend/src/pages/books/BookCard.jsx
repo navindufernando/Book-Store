@@ -1,18 +1,31 @@
 import React from 'react'
 import { FiShoppingCart } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addToCart } from '../../redux/features/cart/cartSlice'
+import getImgUrl from '../../utils/getImgUrl';
+import { toggleWishlist } from '../../redux/features/wishlist/wishlistSlice';
+import { FiHeart } from 'react-icons/fi';
 
 const BookCard = ({book}) => {
     const dispatch = useDispatch();
+    const wishlistItems = useSelector((state) => state.wishlist.items);
+    const isSaved = wishlistItems.some((item) => item._id === book._id);
 
     const handleAddToCart = (product) => {
         dispatch(addToCart(product))
     }
     
   return (
-    <div className="rounded-xl shadow-lg p-4 bg-white hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+    <div className="relative rounded-xl shadow-lg p-4 bg-white hover:shadow-2xl transition-all duration-300">
+    <button
+        type="button"
+        onClick={() => dispatch(toggleWishlist(book))}
+        className={`absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white shadow-md transition-colors ${isSaved ? 'text-red-500' : 'text-gray-500 hover:text-red-500'}`}
+        aria-label={isSaved ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
+    >
+        <FiHeart fill={isSaved ? 'currentColor' : 'none'} />
+    </button>
         <div className="flex flex-col sm:flex-row sm:items-center sm:h-72 gap-4">
             <div className="sm:h-72 sm:flex-shrink-0 border rounded-lg overflow-hidden">
                 <Link to={`/books/${book._id}`}>

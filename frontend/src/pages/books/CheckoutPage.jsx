@@ -4,18 +4,20 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { clearCart } from '../../redux/features/cart/cartSlice';
 import Swal from 'sweetalert2';
+import { useAuth } from '../../context/AuthContext';
 
 const CheckoutPage = () => {
   const cartItems = useSelector((state) => state.cart.cartItems);
   const dispatch = useDispatch();
-  const totalPrice = cartItems.reduce((acc, item) => acc + item.newPrice, 0).toFixed(2);
-  const currentUser = { email: 'user@example.com' }; // Mock user; replace with actual auth
+  const totalPrice = cartItems
+    .reduce((acc, item) => acc + item.newPrice * (item.quantity || 1), 0)
+    .toFixed(2);
+  const { currentUser } = useAuth();
   const navigate = useNavigate();
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
   } = useForm();
 
   const [isChecked, setIsChecked] = useState(false);
